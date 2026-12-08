@@ -37,9 +37,10 @@ kubeconfig_cp="${REPO_ROOT}/kubeconfig-cp"
 kubeconfig_workload_1="${REPO_ROOT}/kubeconfig-workload-1"
 kubeconfig_workload_2="${REPO_ROOT}/kubeconfig-workload-2"
 
-# Set image repositories with defaults or use the provided values
-SCHEDULER_IMAGE_REPO=${SCHEDULER_IMAGE_REPO:-"elotl/nova-scheduler"}
-AGENT_IMAGE_REPO=${AGENT_IMAGE_REPO:-"elotl/nova-agent"}
+# Image repositories: set them to override novactl's defaults, which are the
+# release images of the registry novactl was built for.
+SCHEDULER_IMAGE_REPO="${SCHEDULER_IMAGE_REPO:-}"
+AGENT_IMAGE_REPO="${AGENT_IMAGE_REPO:-}"
 
 # Used for backwards compatibility with e2e test pipeline
 AGENT_NAME_PREFIX="${AGENT_NAME_PREFIX:-}"
@@ -75,7 +76,7 @@ deploy_nova_control_plane() {
         KUBECONFIG="${kubeconfig_cp}" \
         EXTRA_API_SERVER_ENDPOINTS=$(extract_nova_node_ip) \
     kubectl nova install cp \
-        --image-repository "${SCHEDULER_IMAGE_REPO}" \
+        ${SCHEDULER_IMAGE_REPO:+--image-repository "${SCHEDULER_IMAGE_REPO}"} \
         ${image_tag} \
         ${image_pull_policy} \
         --context kind-${K8S_HOSTING_CLUSTER} \
@@ -164,7 +165,7 @@ deploy_nova_agents() {
         env \
             KUBECONFIG="$kubeconfig" \
         kubectl nova install agent \
-            --image-repository "${AGENT_IMAGE_REPO}" \
+            ${AGENT_IMAGE_REPO:+--image-repository "${AGENT_IMAGE_REPO}"} \
             ${image_tag_option} \
             ${image_pull_policy} \
             --reschedule-initial-delay "10s" \
