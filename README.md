@@ -53,7 +53,7 @@ sysctl -n fs.inotify.max_user_instances
 
 Download `novactl`.
 ```bash
-curl -s https://api.github.com/repos/elotl/novactl/releases/latest | \
+curl -s https://api.github.com/repos/elotl-nova/elotl-nova/releases/latest | \
 jq -r '.assets[].browser_download_url' | \
 grep -E "/novactl-$(uname -s | tr '[:upper:]' '[:lower:]')-$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')-v[0-9]+\.[0-9]+\.[0-9]+$" | \
 xargs -I {} curl -L {} -o novactl
