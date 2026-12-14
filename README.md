@@ -7,13 +7,13 @@
 [Elotl-Image]: https://img.shields.io/badge/Elotl-home-blue
 [Elotl-Url]: https://www.elotl.co/
 [Slack-Image]: https://img.shields.io/badge/chat-on%20slack-green
-[Slack-Url]: https://join.slack.com/t/elotl-nova/shared_invite/zt-2vdckvb41-mgSvqFU_r4nETdU9R1DQhw
+[Slack-Url]: https://slack.cncf.io
 
 This README includes:
 1. An installation guide for Nova on KIND clusters.
 2. Tutorials that walk you through the core functionalities of Nova.
 
-We love feedback, so please feel free to ask questions by creating an issue in this repo, joining our Slack: [Elotl Nova](https://join.slack.com/t/elotl-nova/shared_invite/zt-2vdckvb41-mgSvqFU_r4nETdU9R1DQhw) or writing to us at info@elotl.co
+We love feedback, so please feel free to ask questions by creating an issue in this repo, joining `#elotl-nova` on the [CNCF Slack](https://slack.cncf.io) or writing to us at info@elotl.co
 
 ## Prerequisites
 

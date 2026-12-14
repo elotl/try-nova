@@ -177,13 +177,6 @@ From your downloaded files, edit this manifest: `nova-linux-arm64-v1.3.13/nova/i
 
 After the etcd manifest is updated, please follow instructions provided here: [https://docs.elotl.co/nova/installation/](https://docs.elotl.co/nova/installation/)
 
-### Temporary fix to use ARM64 images for the Nova control plane
-```ssh
-KUBECONFIG=~/.kube/k0s-vm1-config kubectl edit deploy nova-scheduler -n elotl
-```
-
-Replace `image: elotl/nova-scheduler:v1.3.13` with `image: elotl/nova-scheduler-dev:v1.3.13-1-g3388cf5`
-
 ## Install Nova Workload Cluster
 
 We will install the Nova workload cluster components on the the second VM, `ubuntu-vm2`:
@@ -192,14 +185,6 @@ export KUBECONFIG=~/.kube/k0s-vm2-config
 ```
 
 Please follow instructions provided here: [https://docs.elotl.co/nova/installation/](https://docs.elotl.co/nova/installation/)
-
-### Temporary fix to use ARM64 images for the Nova workload cluster
-
-```ssh
-KUBECONFIG=~/.kube/k0s-vm2-config kubectl edit deploy nova-agent  -n elotl
-```
-
-Replace `image: elotl/nova-scheduler:v1.3.13` with `image: elotl/nova-scheduler-dev:v1.3.13-1-g3388cf5`
 
 
 
